@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zanaco Risk & Resilience Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --zanaco-red: #E21E26; --dark: #1a1a1a; --warning: #f39c12; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f4; padding: 20px; }
+        .risk-container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .risk-card { border: 1px solid #ddd; padding: 15px; border-radius: 10px; position: relative; overflow: hidden; }
+        .header { border-bottom: 3px solid var(--zanaco-red); padding-bottom: 10px; margin-bottom: 20px; }
+        
+        /* Animated Alert Bar */
+        .alert-bar {
+            background: var(--warning);
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        
+        .indicator { font-size: 24px; font-weight: bold; color: var(--zanaco-red); }
+    </style>
+</head>
+<body>
+
+<div class="risk-container">
+    <div class="alert-bar">⚠️ CLIMATE RISK DETECTED: EL-NIÑO DROUGHT IMPACT 2024</div>
+    
+    <div class="header">
+        <h2>Strategic Risk & Resilience Assessment</h2>
+        <p>Analyzing the Sovereign-Bank Nexus and Credit Volatility</p>
+    </div>
+
+    <div class="grid">
+        <div class="risk-card">
+            <h3>Impairment Model Adjustments</h3>
+            <canvas id="riskChart"></canvas>
+            <p style="font-size: 12px; color: #666;">*Model shows "Downside Macro Adjustment" applied in FY24.</p>
+        </div>
+
+        <div class="risk-card">
+            <h3>Drought-Induced Cost Inflation</h3>
+            <div class="indicator" id="costCounter">0</div>
+            <p>Increased Power/Solar OPEX (K' Millions)</p>
+            <canvas id="costChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Animated Credit Risk Chart (Line building slowly)
+    const ctx1 = document.getElementById('riskChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Q1', 'Q2', 'Q3', 'Q4 (Drought Peak)'],
+            datasets: [{
+                label: 'Stage 3 Impairments',
+                data: [400, 450, 600, 850],
+                borderColor: '#E21E26',
+                fill: false,
+                tension: 0.1
+            }]
+        },
+        options: {
+            animation: { duration: 3000, easing: 'easeOutQuart' } // Slow population
+        }
+    });
+
+    // 2. Animated Bar Chart for Operational Costs
+    const ctx2 = document.getElementById('costChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Standard OPEX', 'Emergency Solar', 'Diesel Backup'],
+            datasets: [{
+                label: '2024 Spend',
+                data: [1200, 450, 300],
+                backgroundColor: ['#333', '#E21E26', '#f39c12']
+            }]
+        },
+        options: {
+            animation: { duration: 2000, delay: 1000 } // Starts after line chart
+        }
+    });
+
+    // 3. Counter Animation for the Indicator
+    let count = 0;
+    const target = 750; // Total drought-related mitigation cost
+    const counterElement = document.getElementById('costCounter');
+    
+    function updateCounter() {
+        if(count < target) {
+            count += 10;
+            counterElement.innerHTML = "K" + count + "M";
+            setTimeout(updateCounter, 20);
+        }
+    }
+    updateCounter();
+</script>
+</body>
+</html>
